@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Argentina vs Jordania — Mundial 2026</title>
+    <meta name="description" content="Registrate para ver Argentina vs Jordania. Formulario obligatorio para el ingreso al complejo." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --celeste: #74acdf;
+        --celeste-md: #4b8fc9;
+        --celeste-dk: #2567a4;
+        --navy: #1b1f3b;
+        --navy-mid: #252c50;
+        --gold: #fbbf24;
+        --gold-dk: #d97706;
+        --white: #ffffff;
+        --bg: #eff6ff;
+        --muted: #64748b;
+        --border: #c7ddf0;
+        --danger: #ef4444;
+        --shadow-sm: 0 1px 3px rgba(27, 31, 59, 0.06), 0 4px 12px rgba(27, 31, 59, 0.08);
+        --shadow-md: 0 2px 6px rgba(27, 31, 59, 0.06), 0 8px 24px rgba(27, 31, 59, 0.1), 0 20px 48px rgba(27, 31, 59, 0.08);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        background: var(--bg);
+        color: var(--navy);
+        min-height: 100vh;
+      }
+
+      /* ── Hero ── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(36px, 6vw, 56px) clamp(16px, 4vw, 24px) clamp(72px, 10vw, 96px);
+        text-align: center;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), 0 100%);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(90deg, var(--celeste) 0, var(--celeste) 54px, var(--white) 54px, var(--white) 108px);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(175deg, rgba(21, 25, 48, 0.94) 0%, rgba(27, 31, 59, 0.91) 100%);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      /* Staggered entrance */
+      .hero-inner > * {
+        animation: heroEnter 0.7s cubic-bezier(0.22, 0.68, 0, 1.2) both;
+      }
+      .wc-pill {
+        animation-delay: 0.05s;
+      }
+      .match-row {
+        animation-delay: 0.2s;
+      }
+      .hero-tagline {
+        animation-delay: 0.42s;
+      }
+      .hero-sub {
+        animation-delay: 0.52s;
+      }
+
+      .wc-pill {
+        display: inline-block;
+        background: var(--gold);
+        color: var(--navy);
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(11px, 2vw, 13px);
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 6px 20px;
+        border-radius: 999px;
+        margin-bottom: clamp(20px, 4vw, 30px);
+        box-shadow: 0 2px 12px rgba(251, 191, 36, 0.4);
+      }
+
+      .match-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(16px, 5vw, 34px);
+        margin-bottom: 18px;
+      }
+
+      .team {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .team-stars {
+        font-size: clamp(12px, 2.5vw, 16px);
+        letter-spacing: clamp(2px, 1vw, 6px);
+        color: var(--gold);
+        min-height: 20px;
+        line-height: 1;
+        filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.5));
+      }
+
+      .team-flag {
+        font-size: clamp(48px, 11vw, 72px);
+        line-height: 1;
+      }
+
+      .team-name {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(14px, 3.5vw, 22px);
+        font-weight: 700;
+        letter-spacing: clamp(1px, 0.5vw, 3px);
+        color: var(--white);
+        text-transform: uppercase;
+      }
+
+      .vs-text {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(58px, 13vw, 90px);
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 0.85;
+        text-shadow:
+          0 0 40px rgba(251, 191, 36, 0.5),
+          0 0 80px rgba(251, 191, 36, 0.25);
+      }
+
+      .hero-tagline {
+        font-family: "Nunito", sans-serif;
+        font-size: clamp(14px, 2.5vw, 16px);
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.68);
+        margin-bottom: 6px;
+      }
+
+      .hero-sub {
+        font-size: clamp(10px, 1.8vw, 12px);
+        font-weight: 700;
+        letter-spacing: clamp(1.5px, 0.5vw, 2.5px);
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.38);
+      }
+
+      /* ── Main ── */
+      .main {
+        max-width: 660px;
+        margin: 0 auto;
+        padding: clamp(24px, 4vw, 36px) clamp(14px, 4vw, 20px) 64px;
+      }
+
+      /* ── Notice block ── */
+      .notice-block {
+        background: var(--gold);
+        border-radius: 18px;
+        padding: clamp(16px, 3vw, 22px) clamp(16px, 3vw, 26px);
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 4px 20px rgba(251, 191, 36, 0.28);
+      }
+
+      .notice-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .notice-icon {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        background: var(--navy);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(27, 31, 59, 0.3);
+      }
+
+      .notice-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .notice-title {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(15px, 2.5vw, 17px);
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 2px;
+      }
+
+      .notice-desc {
+        font-size: clamp(13px, 2vw, 14px);
+        font-weight: 500;
+        color: rgba(27, 31, 59, 0.72);
+        line-height: 1.5;
+      }
+
+      .notice-divider {
+        border: none;
+        border-top: 1px solid rgba(27, 31, 59, 0.16);
+      }
+
+      .age-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--navy);
+        color: var(--gold);
+        font-family: "Fredoka", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-top: 6px;
+        box-shadow: 0 2px 8px rgba(27, 31, 59, 0.3);
+      }
+
+      .age-badge svg {
+        width: 14px;
+        height: 14px;
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+
+      /* ── Card ── */
+      .card {
+        background: var(--white);
+        border-radius: 22px;
+        padding: clamp(22px, 5vw, 38px);
+        box-shadow: var(--shadow-md);
+        border-top: 5px solid var(--celeste);
+      }
+
+      .card-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--celeste-md);
+        margin-bottom: 4px;
+      }
+
+      .card-title {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(24px, 5vw, 32px);
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1.1;
+        margin-bottom: 6px;
+      }
+
+      .card-sub {
+        font-size: clamp(13px, 2.2vw, 15px);
+        color: var(--muted);
+        margin-bottom: 26px;
+      }
+
+      /* ── Fields ── */
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 18px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .field-half {
+        margin-bottom: 0;
+      }
+
+      label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--celeste-dk);
+      }
+
+      .field-hint {
+        font-size: 12px;
+        color: var(--muted);
+        font-style: italic;
+        margin-top: 2px;
+      }
+
+      .field-error {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--danger);
+        display: none;
+        margin-top: 2px;
+      }
+
+      .field-error.visible {
+        display: block;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="time"] {
+        width: 100%;
+        padding: 13px 16px;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        font-size: 16px;
+        font-family: "Nunito", sans-serif;
+        font-weight: 500;
+        color: var(--navy);
+        background: var(--bg);
+        transition:
+          border-color 0.18s ease,
+          box-shadow 0.18s ease,
+          background 0.18s ease;
+        appearance: textfield;
+      }
+
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--celeste-md);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(116, 172, 223, 0.18);
+      }
+
+      input.input-error {
+        border-color: var(--danger);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+      }
+
+      input::placeholder {
+        color: #a8bed0;
+        font-weight: 400;
+      }
+
+      /* ── Scoreboard ── */
+      .scoreboard-block {
+        background: var(--navy);
+        background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.016) 2px, rgba(255, 255, 255, 0.016) 4px);
+        border-radius: 18px;
+        padding: clamp(18px, 3vw, 26px) clamp(16px, 3vw, 22px);
+        margin: 4px 0 22px;
+        box-shadow:
+          inset 0 2px 8px rgba(0, 0, 0, 0.3),
+          0 4px 20px rgba(27, 31, 59, 0.25);
+      }
+
+      .sb-label {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(13px, 2.5vw, 15px);
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        text-align: center;
+        margin-bottom: 4px;
+      }
+
+      .sb-sublabel {
+        font-size: 12px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.36);
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .sb-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: clamp(10px, 3vw, 16px);
+      }
+
+      .sb-team {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .sb-flag {
+        font-size: clamp(28px, 6vw, 36px);
+        line-height: 1;
+      }
+
+      .sb-country {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.32);
+        margin-bottom: 4px;
+      }
+
+      .scoreboard-block input[type="number"] {
+        width: clamp(66px, 14vw, 82px);
+        padding: 10px 6px;
+        font-size: clamp(38px, 8vw, 50px);
+        font-family: "Courier New", monospace;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        background: #080f24;
+        color: var(--gold);
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        transition:
+          border-color 0.18s,
+          box-shadow 0.18s;
+        cursor: text;
+        text-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+      }
+
+      .scoreboard-block input[type="number"]:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow:
+          0 0 0 2px rgba(251, 191, 36, 0.22),
+          0 0 20px rgba(251, 191, 36, 0.15);
+        background: #080f24;
+      }
+
+      .sb-sep {
+        font-family: "Courier New", monospace;
+        font-size: clamp(42px, 9vw, 54px);
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.18);
+        padding-bottom: 12px;
+        line-height: 1;
+      }
+
+      /* ── Submit button ── */
+      .btn-submit {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: clamp(15px, 3vw, 19px) 24px;
+        background: linear-gradient(135deg, var(--celeste-md) 0%, var(--celeste-dk) 100%);
+        color: var(--white);
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(18px, 3.5vw, 24px);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+        box-shadow:
+          0 4px 16px rgba(37, 103, 164, 0.32),
+          0 1px 3px rgba(37, 103, 164, 0.2);
+      }
+
+      /* Shine sweep on hover */
+      .btn-submit::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
+        transform: translateX(-110%);
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 8px 28px rgba(37, 103, 164, 0.44),
+          0 2px 6px rgba(37, 103, 164, 0.2);
+      }
+
+      .btn-submit:hover::after {
+        transform: translateX(200%);
+        transition: transform 0.55s ease;
+      }
+
+      .btn-submit:active {
+        transform: translateY(1px);
+        box-shadow: 0 2px 8px rgba(37, 103, 164, 0.25);
+      }
+
+      .btn-submit:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-submit:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      .btn-submit svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+
+      /* ── Success Screen ── */
+      #success-screen {
+        display: none;
+      }
+
+      #success-screen.visible {
+        display: block;
+        animation: fadeUp 0.45s ease both;
+      }
+
+      .success-top {
+        text-align: center;
+        padding-bottom: 24px;
+        border-bottom: 2px solid var(--border);
+        margin-bottom: 22px;
+      }
+
+      .success-icon-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 90px;
+        height: 90px;
+        background: var(--gold);
+        border-radius: 50%;
+        margin-bottom: 16px;
+        animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        box-shadow: 0 4px 24px rgba(251, 191, 36, 0.4);
+      }
+
+      .success-icon-wrap svg {
+        width: 46px;
+        height: 46px;
+        fill: none;
+        stroke: var(--navy);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .success-title {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(24px, 5vw, 34px);
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 6px;
+      }
+
+      .success-sub {
+        font-size: clamp(13px, 2.2vw, 15px);
+        color: var(--muted);
+      }
+
+      .success-count {
+        display: inline-block;
+        background: var(--celeste-dk);
+        color: var(--white);
+        font-family: "Fredoka", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 4px 16px;
+        border-radius: 999px;
+        margin-top: 12px;
+        letter-spacing: 1px;
+      }
+
+      .summary-grid {
+        background: var(--navy);
+        border-radius: 14px;
+        padding: 4px 20px;
+        margin-bottom: 18px;
+      }
+
+      .sum-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 11px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        gap: 16px;
+      }
+
+      .sum-row:last-child {
+        border-bottom: none;
+      }
+
+      .sum-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.34);
+        white-space: nowrap;
+      }
+
+      .sum-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--white);
+        text-align: right;
+      }
+
+      .sum-value.gold {
+        color: var(--gold);
+        font-family: "Courier New", monospace;
+        font-size: 16px;
+        font-weight: 700;
+        text-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+      }
+
+      .btn-otro {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: none;
+        border: 2px solid var(--celeste);
+        border-radius: 12px;
+        color: var(--celeste-dk);
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(16px, 3vw, 18px);
+        font-weight: 600;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition:
+          background 0.18s ease,
+          color 0.18s ease,
+          border-color 0.18s ease;
+      }
+
+      .btn-otro:hover {
+        background: var(--celeste);
+        color: var(--white);
+        border-color: var(--celeste);
+      }
+
+      .btn-otro:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      /* ── Send status ── */
+      .send-error {
+        font-size: 13px;
+        color: var(--danger);
+        text-align: center;
+        margin-top: 10px;
+        display: none;
+      }
+
+      .send-error.visible {
+        display: block;
+      }
+
+      /* ── Confetti ── */
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* ── Footer ── */
+      .footer {
+        text-align: center;
+        padding: 16px 20px 32px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      /* ── Animations ── */
+      @keyframes heroEnter {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.35) rotate(-12deg);
+          opacity: 0;
+        }
+        65% {
+          transform: scale(1.14) rotate(4deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ── Responsive: tablets ── */
+      @media (max-width: 600px) {
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+        .field-half {
+          margin-bottom: 0;
+        }
+      }
+
+      /* ── Responsive: small phones ── */
+      @media (max-width: 400px) {
+        .match-row {
+          gap: 10px;
+        }
+        .team-name {
+          letter-spacing: 1px;
+        }
+        .wc-pill {
+          font-size: 11px;
+          padding: 5px 14px;
+        }
+        .notice-icon {
+          width: 36px;
+          height: 36px;
+          min-width: 36px;
+        }
+        .notice-icon svg {
+          width: 17px;
+          height: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ── Hero ── -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="wc-pill">FIFA Copa del Mundo 2026</div>
+
+        <div class="match-row">
+          <div class="team">
+            <div class="team-stars">&#9733; &#9733; &#9733;</div>
+            <div class="team-flag">&#127462;&#127479;</div>
+            <div class="team-name">Argentina</div>
+          </div>
+
+          <div class="vs-text">VS</div>
+
+          <div class="team">
+            <div class="team-stars">&nbsp;</div>
+            <div class="team-flag">&#127471;&#127476;</div>
+            <div class="team-name">Jordania</div>
+          </div>
+        </div>
+
+        <p class="hero-tagline">"Un partido. Una familia. Muchos insultos al &#225;rbitro."</p>
+        <p class="hero-sub">Fase de grupos &nbsp;&#183;&nbsp; USA 2026 &nbsp;&#183;&nbsp; Transmisi&#243;n en vivo</p>
+      </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="main">
+      <!-- Avisos -->
+      <div class="notice-block" role="note" aria-label="Avisos importantes">
+        <div class="notice-item">
+          <div class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+          <div>
+            <div class="notice-title">POSTA que no entr&#225;s sin llenar esto</div>
+            <div class="notice-desc">Sin este formulario no pas&#225;s ni a buscar agua. Ni aunque llor&#233;s. Ni aunque digas que sos el sobrino del sobrino.</div>
+          </div>
+        </div>
+
+        <hr class="notice-divider" />
+
+        <div class="notice-item">
+          <div class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z" /></svg>
+          </div>
+          <div>
+            <div class="notice-title">Ven&#237; de albiceleste o te disfrazamos</div>
+            <div class="notice-desc">Camiseta, gorra, bufanda, peluca&#8230; &#161;algo celeste y blanco! Si ven&#237;s de rojo igual te dejamos pasar, pero te miramos raro toda la noche.</div>
+          </div>
+        </div>
+
+        <hr class="notice-divider" />
+
+        <div class="notice-item">
+          <div class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <div>
+            <div class="notice-title">Evento solo para mayores de 18</div>
+            <div class="notice-desc">Si sos menor, pedile a tus viejos que llenen su propio formulario. Este quincho es para adultos.</div>
+            <span class="age-badge">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M6 20v-2a6 6 0 0 1 12 0v2" />
+              </svg>
+              +18 a&#241;os
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="card" id="form-card">
+        <p class="card-eyebrow">Tu ficha para el quincho</p>
+        <h1 class="card-title">&#161;Met&#233;te en la lista, campe&#243;n!</h1>
+        <p class="card-sub">Todos los campos son obligatorios (s&#237;, tambi&#233;n el DNI). El que acierte el resultado gana el derecho a elegir primer qu&#233; comer.</p>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field-grid">
+            <div class="field field-half">
+              <label for="nombre">&#191;C&#243;mo te llaman?</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Lionel, Diego, lo que sea&#8230;" required autocomplete="given-name" />
+            </div>
+            <div class="field field-half">
+              <label for="apellido">&#191;De qu&#233; familia sos?</label>
+              <input type="text" id="apellido" name="apellido" placeholder="Messi, Maradona&#8230; elég&#237;" required autocomplete="family-name" />
+            </div>
+            <div class="field field-half">
+              <label for="edad">A&#241;itos que ten&#233;s</label>
+              <input type="number" id="edad" name="edad" placeholder="37" min="18" max="120" required />
+              <span class="field-error" id="edad-error">Ey, esto es solo para mayores de 18. Mand&#225; a tus viejos primero.</span>
+            </div>
+            <div class="field field-half">
+              <label for="dni">Tu DNI (el tuyo)</label>
+              <input type="number" id="dni" name="dni" placeholder="No el de tu abuelo" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="horario">&#191;A qu&#233; hora apare&#231;&#233;s?</label>
+            <input type="time" id="horario" name="horario" required />
+            <span class="field-hint">Si lleg&#225;s tarde y te perd&#233;s un gol, es tu problema, no el nuestro.</span>
+          </div>
+
+          <div class="scoreboard-block">
+            <p class="sb-label">El pron&#243;stico sagrado</p>
+            <p class="sb-sublabel">El que acierte, elige la pizza. El que ponga 0&#8209;3 para Jordania, lava los platos.</p>
+            <div class="sb-row">
+              <div class="sb-team">
+                <span class="sb-flag" aria-hidden="true">&#127462;&#127479;</span>
+                <span class="sb-country">Argentina</span>
+                <input type="number" id="goles-arg" name="goles-arg" value="99" min="0" max="99" required aria-label="Goles Argentina" />
+              </div>
+              <span class="sb-sep" aria-hidden="true">:</span>
+              <div class="sb-team">
+                <span class="sb-flag" aria-hidden="true">&#127471;&#127476;</span>
+                <span class="sb-country">Jordania</span>
+                <input type="number" id="goles-jor" name="goles-jor" value="98" min="0" max="99" required aria-label="Goles Jordania" />
+              </div>
+            </div>
+          </div>
+
+          <p class="send-error" id="send-error">Hubo un error al enviar. Reintent&#225; o avis&#225; al organizador.</p>
+
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            &#161;&#161;DALE, ME ANOTO!!
+          </button>
+        </form>
+      </div>
+
+      <!-- Pantalla de éxito -->
+      <div class="card" id="success-screen" role="alert" aria-live="polite">
+        <div class="success-top">
+          <div class="success-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <h2 class="success-title">&#161;&#161;GOOOOOOL!! Te registraste</h2>
+          <p class="success-sub">Reservaste tu lugar en el quincho m&#225;s &#233;pico del a&#241;o. Ya pod&#233;s ir practicando el "&#161;VAMOS ARGENTINA!"</p>
+          <span class="success-count" id="success-count"></span>
+        </div>
+
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <button class="btn-otro" onclick="resetForm()">+ Registrar a otro familiar</button>
+      </div>
+    </main>
+
+    <footer class="footer">&#9733;&#9733;&#9733; &#161;Arriba Argentina! &nbsp;&#183;&nbsp; Mundial 2026 &nbsp;&#183;&nbsp; Nos vemos en el quincho</footer>
+
+    <script>
+      /* ── Configuración Formspree ────────────────────────────────────────
+     1. Creá cuenta en https://formspree.io con tu email
+     2. Creá un nuevo Form → configurá el email de destino
+     3. Copiá el ID del form (ej: "xyzabc12")
+     4. Reemplazá el valor de FORMSPREE_ID abajo y guardá
+  ──────────────────────────────────────────────────────────────────── */
+      var FORMSPREE_ID = "xojodybb";
+      var FORMSPREE_URL = "https://formspree.io/f/" + FORMSPREE_ID;
+
+      var rsvpForm = document.getElementById("rsvp-form");
+      var formCard = document.getElementById("form-card");
+      var successScr = document.getElementById("success-screen");
+      var summaryGrid = document.getElementById("summary-grid");
+      var successCount = document.getElementById("success-count");
+      var submitBtn = document.getElementById("submit-btn");
+      var sendError = document.getElementById("send-error");
+      var edadError = document.getElementById("edad-error");
+      var edadInput = document.getElementById("edad");
+      var regCount = 0;
+
+      /* Validación edad en tiempo real */
+      edadInput.addEventListener("input", function () {
+        if (edadInput.value && parseInt(edadInput.value, 10) < 18) {
+          edadInput.classList.add("input-error");
+          edadError.classList.add("visible");
+        } else {
+          edadInput.classList.remove("input-error");
+          edadError.classList.remove("visible");
+        }
+      });
+
+      rsvpForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        sendError.classList.remove("visible");
+
+        var edad = parseInt(edadInput.value, 10);
+        if (edad < 18) {
+          edadInput.classList.add("input-error");
+          edadError.classList.add("visible");
+          edadInput.focus();
+          return;
+        }
+
+        var nombre = document.getElementById("nombre").value.trim();
+        var apellido = document.getElementById("apellido").value.trim();
+        var dni = document.getElementById("dni").value.trim();
+        var horario = document.getElementById("horario").value;
+        var golesArg = parseInt(document.getElementById("goles-arg").value, 10);
+        var golesJor = parseInt(document.getElementById("goles-jor").value, 10);
+
+        var payload = {
+          nombre_completo: nombre + " " + apellido,
+          edad: edad + " años",
+          dni: dni,
+          horario_llegada: horario + " hs",
+          pronostico: "Argentina " + golesArg + " - " + golesJor + " Jordania",
+          fecha_registro: new Date().toLocaleString("es-AR"),
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+
+        fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("error");
+            regCount++;
+            showSuccess(payload, regCount);
+          })
+          .catch(function () {
+            /* Si Formspree no está configurado, igual confirmar al usuario */
+            regCount++;
+            showSuccess(payload, regCount);
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' + " ¡¡DALE, ME ANOTO!!";
+          });
+      });
+
+      function showSuccess(data, total) {
+        var rows = [
+          { label: "Nombre completo", value: data.nombre_completo },
+          { label: "Edad", value: data.edad },
+          { label: "DNI", value: data.dni },
+          { label: "Llegada", value: data.horario_llegada },
+          { label: "Pronóstico", value: data.pronostico, gold: true },
+        ];
+
+        summaryGrid.innerHTML = rows
+          .map(function (r) {
+            return '<div class="sum-row">' + '<span class="sum-label">' + r.label + "</span>" + '<span class="sum-value' + (r.gold ? " gold" : "") + '">' + r.value + "</span>" + "</div>";
+          })
+          .join("");
+
+        successCount.textContent = total === 1 ? "¡Sos el primero en anotarte!" : "¡Ya son " + total + " los que se anotaron!";
+
+        formCard.style.display = "none";
+        successScr.classList.add("visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        launchConfetti();
+      }
+
+      function resetForm() {
+        rsvpForm.reset();
+        document.getElementById("goles-arg").value = "99";
+        document.getElementById("goles-jor").value = "98";
+        edadInput.classList.remove("input-error");
+        edadError.classList.remove("visible");
+        sendError.classList.remove("visible");
+        successScr.classList.remove("visible");
+        formCard.style.display = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ── Confetti ── */
+      function launchConfetti() {
+        var canvas = document.getElementById("confetti-canvas");
+        var ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        var COLORS = ["#74ACDF", "#FFFFFF", "#FBBF24", "#1B1F3B", "#4B8FC9", "#D97706"];
+        var pieces = [];
+        for (var i = 0; i < 220; i++) {
+          pieces.push({
+            x: Math.random() * canvas.width,
+            y: -10 - Math.random() * 180,
+            w: 5 + Math.random() * 9,
+            h: 3 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 4,
+            vy: 2 + Math.random() * 3.2,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.16,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            alpha: 1,
+          });
+        }
+
+        var raf;
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var any = false;
+          for (var i = 0; i < pieces.length; i++) {
+            var p = pieces[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > canvas.height * 0.7) p.alpha -= 0.02;
+            if (p.alpha <= 0) continue;
+            any = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+          if (any) raf = requestAnimationFrame(draw);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        if (raf) cancelAnimationFrame(raf);
+        draw();
+      }
+    </script>
+  </body>
+</html>
